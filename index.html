@@ -1728,10 +1728,10 @@ function updateBoss(dt,p,swinging,hitX0,hitX1){
   const bx0=b.x+6,bx1=b.x+b.w-6,by0=b.y+(b.type==='bigmole'?(1-b.rise)*b.h:0),by1=b.y+b.h;
   const overlap=p.x<bx1&&p.x+p.w>bx0&&p.y<by1&&p.y+p.h>by0+4;
   const vul=bossVulnerable(b)&&b.hurtT<=0;
-  let hit=false;
-  if(vul&&swinging&&hitX0<bx1&&hitX1>bx0&&p.y<by1&&p.y+p.h>by0)hit=true;
-  if(vul&&overlap&&p.vy>0&&p.y+p.h-by0<26){hit=true;p.vy=-620;p.noCut=true;}
-  if(hit){
+  let struck=false;
+  if(vul&&swinging&&hitX0<bx1&&hitX1>bx0&&p.y<by1&&p.y+p.h>by0)struck=true;
+  if(vul&&overlap&&p.vy>0&&p.y+p.h-by0<26){struck=true;p.vy=-620;p.noCut=true;}
+  if(struck){
     b.hp--;b.hurtT=0.9;hit(b.x+b.w/2,b.y+10,0.1);shake=0.25;sfx('hit');sfx('bosshurt');burst(b.x+b.w/2,b.y+b.h/2,'#ffd23f',16,220);
     talk(['UGA AGA!','BUMM!','NIMM DAS!','UGA!'][b.hp%4],0.9);
     if(b.hp<=0){b.dead=0.001;b.st='dead';projectiles=[];sfx('bossdie');shake=0.6;}
